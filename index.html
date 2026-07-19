@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Burnout Assessment</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; max-width: 600px; margin: 40px auto; padding: 20px; color: #333; }
+        .question { margin-bottom: 20px; }
+        button { padding: 10px 20px; cursor: pointer; background: #000; color: #fff; border: none; }
+        #result { margin-top: 30px; padding: 20px; border-top: 2px solid #eee; display: none; }
+    </style>
+</head>
+<body>
+
+    <h2>Assessment: Burnout vs. Clinical Support</h2>
+    
+    <div id="quiz">
+        <div class="question">
+            <p>1. Are your symptoms tied specifically to one stressor (e.g., work/caregiving)?</p>
+            <input type="radio" name="q1" value="burnout"> Yes<br>
+            <input type="radio" name="q1" value="clinical"> No, it feels everywhere.
+        </div>
+
+        <div class="question">
+            <p>2. Do you feel better after a real, stress-free vacation?</p>
+            <input type="radio" name="q2" value="burnout"> Yes<br>
+            <input type="radio" name="q2" value="clinical"> No, the feeling persists.
+        </div>
+
+        <div class="question">
+            <p>3. How is your daily function (sleeping, eating, working)?</p>
+            <input type="radio" name="q3" value="burnout"> I'm tired, but still functioning.<br>
+            <input type="radio" name="q3" value="clinical"> I am struggling to function at all.
+        </div>
+
+        <button onclick="calculate()">Get Recommendation</button>
+    </div>
+
+    <div id="result"></div>
+
+    <script>
+        function calculate() {
+            const answers = document.querySelectorAll('input:checked');
+            if (answers.length < 3) { alert("Please answer all questions."); return; }
+
+            let score = { burnout: 0, clinical: 0 };
+            answers.forEach(a => score[a.value]++);
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+
+            if (score.clinical >= 2) {
+                resultDiv.innerHTML = "<h3>Recommendation: Seek a Psychiatrist</h3><p>Your symptoms appear pervasive and severe. A psychiatrist can perform a clinical evaluation and determine if medical intervention is needed.</p>";
+            } else {
+                resultDiv.innerHTML = "<h3>Recommendation: Seek a Therapist</h3><p>Your symptoms appear situational. A therapist can help you build boundaries, manage stress, and regain balance.</p>";
+            }
+        }
+    </script>
+</body>
+</html>
